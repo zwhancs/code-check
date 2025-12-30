@@ -1,0 +1,65 @@
+[resource]
+usergroup = hadoop-aipnlp
+queue = root.shxs_training_cluster.hadoop-aipnlp.h800_agentic_sp
+
+[base]
+type = ml-easy-job
+
+[roles]
+worker.memory = 800000
+worker.vcore = 96
+worker.gcoresh800-141g = 8
+worker.ports = 20
+workers = 1
+worker.script = bash run.sh
+afo.app.name = 1.5_8_v3_20step_num5
+
+[user_args]
+afo.role.worker.nopassword = true
+
+[am]
+afo.app.am.resource.mb = 4096
+
+[docker]
+afo.docker.image.name = registry-offlinebiz.sankuai.com/custom_prod/com.sankuai.data.hadoop.gpu/aipnlp/training_cuda12.4.1_python3.10_torch2.6_vllm0.8.2_megatron_verl_libsndfile_ff6ec103:v1.0.0
+afo.app.yarn.allocate.timeout.seconds = 315360000
+afo.app.am.resource.mb = 4096
+
+[data]
+afo.data.prefetch = false
+
+[failover]
+afo.app.support.engine.failover = true
+
+[others]
+afo.app.env.YARN_CONTAINER_RUNTIME_DOCKER_SHM_SIZE_BYTES = 214748364800
+afo.role.worker.env.LAMP_PYTORCH_COMMUNICATION_TIMEOUT = 9600
+afo.role.worker.task.attempt.max.retry = 1
+afo.role.worker.env.INIT_SCRIPT_SSHD_ENABLED = true
+afo.role.worker.env.INIT_SCRIPT_SSHD_PROT = 8022
+afo.role.worker.env.INIT_SCRIPT_SSHD_PASSWORD = abc123
+afo.network.mode = TCP
+with_requirements = false
+afo.use.host_network = true
+client.git.repo.dirty = true
+source.system = kinet
+afo.docker.rw.volume.paths = /ssd_pool/docker/user/hadoop-hdp-hldy:/mnt/dolphinfs/ssd_pool/docker/user/hadoop-hdp-hldy,/hdd_pool/docker/user/hadoop-hdp-hldy:/mnt/dolphinfs/hdd_pool/docker/user/hadoop-hdp-hldy,/ssd_pool/docker/user/hadoop-aipnlp:/mnt/dolphinfs/ssd_pool/docker/user/hadoop-aipnlp
+afo.dolphinfs.otherusers = hadoop-aipnlp,hadoop-mlp-ckpt,hadoop-hdp,hadoop-hdp-hldy,hadoop-hldy-nlp,hadoop-nlp-sh02
+afo.use.acceleration.submission = True
+afo.engine.healthy_check.enable = False
+afo.engine.healthy_check.running_check.exception_timeout = 9600
+afo.engine.healthy_check.init_hung.log_monitoring_timeout = 9600
+afo.engine.healthy_check.running_check.hung_timeout = 9600
+afo.app.env.HOPE_TRACKING_EXECUTOR_TYPE = process
+afo.app.env.HOPE_TRACKING_COLLECTOR_THREAD_INTV = 30
+afo.app.env.HOPE_TRACKING_SENDER_BATCH_INTV = 10
+afo.support.dolphinfs.annotation = true
+afo.use.hdfs.fuse = true
+afo.use.hdfs.fuse.subpath = zw04mlnn01:/mnt/hdfs
+afo.use.hdfs.fuse.readonly = false
+afo.role.worker.not.nccl_not_ready = true
+afo.role.worker.env.NCCL_SOCKET_IFNAME = eth5,br0
+afo.afo-base.image.version = llm_sup
+afo.role.worker.not.node_name = sh02-data-k8s-gpu-h800-node1294.mt,sh02-data-k8s-gpu-h800-node1268.mt,sh02-data-k8s-gpu-h800-node1320.mt
+mlp.sche.priority = P0
+hope.resource.experiment = la_paper_rush
